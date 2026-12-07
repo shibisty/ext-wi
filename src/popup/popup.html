@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <title>WHOIS Lookup</title>
+  <script type="module" src="./main.ts"></script>
+</head>
+<body>
+  <nav id="tabs" role="tablist" data-i18n-aria-label="tour.tabsTitle">
+    <button type="button" role="tab" id="tab-myip" aria-controls="v-myip" data-tab="myip" data-i18n="tab.myip"></button>
+    <button type="button" role="tab" id="tab-search" aria-controls="v-search" data-tab="search" data-i18n="tab.search"></button>
+    <button type="button" role="tab" id="tab-subs" aria-controls="v-subs" data-tab="subs"><span data-i18n="tab.subs"></span> <span id="subcount"></span></button>
+    <button type="button" role="tab" id="tab-settings" aria-controls="v-settings" data-tab="settings" class="icon" data-i18n-title="tab.settings" data-i18n-aria-label="tab.settings"><span aria-hidden="true">⚙</span></button>
+  </nav>
+
+  <main>
+    <div id="v-myip" role="tabpanel" aria-labelledby="tab-myip" hidden>
+      <div class="bar">
+        <b data-i18n="myip.header"></b>
+        <button type="button" id="myipRefresh" class="ghost" data-i18n-title="common.refresh" data-i18n-aria-label="common.refresh"><span aria-hidden="true">↻</span></button>
+      </div>
+      <div id="myip" aria-live="polite"></div>
+      <div class="hint pad" data-i18n="myip.footnote"></div>
+    </div>
+
+    <div id="v-search" role="tabpanel" aria-labelledby="tab-search" hidden>
+      <form id="searchForm" class="inline" role="search">
+        <input id="q" type="search" data-i18n-placeholder="search.placeholder" data-i18n-aria-label="search.placeholder" autocomplete="off" spellcheck="false">
+        <button type="submit" data-i18n="search.submit"></button>
+      </form>
+      <div id="out" aria-live="polite"></div>
+      <footer id="links"></footer>
+    </div>
+
+    <div id="v-subs" role="tabpanel" aria-labelledby="tab-subs" hidden>
+      <section aria-labelledby="h-newsub">
+        <h2 id="h-newsub" data-i18n="subs.newTitle"></h2>
+        <form id="addForm" class="stack">
+          <input id="addDomain" placeholder="example.com" data-i18n-aria-label="pop.domain" autocomplete="off" spellcheck="false">
+          <div class="addrow">
+            <label for="addN" data-i18n="subs.checkEvery"></label>
+            <input id="addN" type="number" min="1" value="1" class="num">
+            <select id="addU" data-i18n-aria-label="subs.interval"></select>
+          </div>
+          <div class="addrow">
+            <label for="addDate" data-i18n="subs.manualDateHint"></label>
+            <input id="addDate" type="date">
+          </div>
+          <button type="submit" data-i18n="subs.subscribe"></button>
+          <div id="addErr" class="err" role="alert"></div>
+        </form>
+      </section>
+      <section id="alertBox" aria-labelledby="h-alert">
+        <h2 id="h-alert" data-i18n="subs.alertTitle"></h2>
+        <div class="addrow">
+          <label for="warnDays" data-i18n="subs.alertLabel"></label>
+          <input id="warnDays" type="number" min="1" value="30" class="num">
+          <span data-i18n="subs.daysUnit"></span>
+        </div>
+      </section>
+      <div id="subsList"></div>
+    </div>
+
+    <div id="v-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+      <section aria-labelledby="h-appearance">
+        <h2 id="h-appearance" data-i18n="settings.appearance"></h2>
+        <div id="appearance"></div>
+      </section>
+      <section aria-labelledby="h-a11y">
+        <h2 id="h-a11y" data-i18n="a11y.title"></h2>
+        <div id="a11ySettings"></div>
+      </section>
+      <section aria-labelledby="h-about">
+        <h2 id="h-about" data-i18n="settings.about"></h2>
+        <div id="about"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

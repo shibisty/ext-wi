@@ -1,0 +1,5 @@
+{
+  "extName": { "message": "WHOIS Lookup" },
+  "extDescription": { "message": "Public info about a domain, IP and website: RDAP/WHOIS, DNS, hosting, ASN, geolocation, expiry watchlist." },
+  "actionTitle": { "message": "WHOIS Lookup" }
+}

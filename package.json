@@ -1,0 +1,30 @@
+{
+  "name": "whois-lookup-ext",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "description": "WHOIS Lookup \u2014 browser extension (Chrome / Firefox, MV3)",
+  "scripts": {
+    "dev": "node scripts/build.mjs --watch",
+    "build": "node scripts/build.mjs",
+    "build:chrome": "node scripts/build.mjs --target=chrome",
+    "build:firefox": "node scripts/build.mjs --target=firefox",
+    "zip": "node scripts/build.mjs --zip",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage",
+    "check": "npm run typecheck && npm test && npm run build",
+    "screenshots": "npm run build:chrome && node scripts/screenshots/capture.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.9",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.0.1",
+    "playwright-core": "^1.65.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}
