@@ -1,57 +1,57 @@
 # WHOIS Lookup (Chrome / Firefox, MV3)
 
-Публичная информация о домене, IP и сайте: RDAP/WHOIS, DNS, хостинг, ASN, геолокация,
-оценка популярности (Tranco) и подписки на окончание регистрации доменов.
+Public information about a domain, IP address or website: RDAP/WHOIS, DNS, hosting, ASN, geolocation,
+a popularity estimate (Tranco) and a watchlist that tracks when domain registrations expire.
 
-Интерфейс: English / Русский / Українська, светлая / тёмная / системная тема,
-настройки доступности, приветственный экран и тур по окну при первой установке.
+UI in English / Русский / Українська, light / dark / system theme,
+accessibility settings, and a welcome screen with a tour of the window on first install.
 
-## Скриншоты
+## Screenshots
 
-Сняты на английском интерфейсе с демо-данными (`npm run screenshots`).
+Taken with the English UI and sample data (`npm run screenshots`).
 
-| Мой IP | Поиск: домен, популярность |
+| My IP | Lookup: domain and popularity |
 |---|---|
 | ![My IP: your public IP, provider, location and browser details](docs/screenshots/01-my-ip.png) | ![Lookup: RDAP/WHOIS and Tranco popularity for a domain](docs/screenshots/02-lookup.png) |
-| **Поиск: DNS и хостинг (тёмная тема)** | **Подписки на сроки регистрации** |
+| **Lookup: DNS and hosting (dark theme)** | **Expiry watchlist** |
 | ![Lookup in dark theme: DNS records and hosting IP](docs/screenshots/03-lookup-dns-dark.png) | ![Watchlist: domains sorted by expiry, the soonest highlighted in red](docs/screenshots/04-watchlist.png) |
-| **Настройки: тема, язык, доступность** | **Первый запуск: сначала доступность** |
+| **Settings: theme, language, accessibility** | **First run: accessibility comes first** |
 | ![Settings in dark theme: theme, language and accessibility switches](docs/screenshots/05-settings-dark.png) | ![First-run screen with accessibility options shown before anything else](docs/screenshots/06-first-run-accessibility.png) |
-| **Тур по окну** | **Высокий контраст + крупный текст + заметный фокус** |
+| **Tour of the window** | **High contrast + large text + strong focus** |
 | ![Guided tour highlighting the lookup form, step 4 of 7](docs/screenshots/07-tour.png) | ![Watchlist with high contrast, large text and a thick yellow focus ring](docs/screenshots/08-high-contrast-large-text.png) |
 
-## Возможности
-- **Мой IP** — IPv4/IPv6, PTR, провайдер, ASN, геолокация, данные браузера; предупреждение, если часовой пояс браузера не совпадает с поясом IP (признак VPN/прокси).
-- **Поиск** — RDAP/WHOIS (регистратор, даты, статусы, NS, DNSSEC, abuse), DNS (A, AAAA, MX, NS, TXT), хостинг по IP, ранг Tranco с трендом и грубой оценкой визитов, ссылки на полный WHOIS, ICANN, crt.sh, Wayback.
-- **Подписки** — фоновая проверка доменов по расписанию, журнал изменений (продление, регистратор, статусы, NS), красный счётчик на иконке при приближении окончания.
-- **Доступность** — размер текста (обычный / крупный / очень крупный), высокий контраст (поверх светлой и тёмной темы), без анимаций, увеличенные интервалы текста, заметный фокус клавиатуры, подчёркнутые ссылки. Полная работа с клавиатуры: ←/→ по вкладкам, Enter/Пробел копирует значение, корректные роли и подписи для экранных дикторов.
-- **Первый запуск** — после установки на иконке появляется синий значок NEW; при первом открытии показывается экран доступности (с учётом системных настроек контраста и анимаций), затем тур по окну из 7 шагов. Тур можно пройти снова в ⚙ Настройках.
+## Features
+- **My IP** — IPv4/IPv6, PTR, provider, ASN, geolocation and browser details; a warning when the browser time zone differs from the IP's time zone (a sign of a VPN or proxy).
+- **Lookup** — RDAP/WHOIS (registrar, dates, statuses, NS, DNSSEC, abuse contact), DNS (A, AAAA, MX, NS, TXT), hosting by IP, Tranco rank with trend and a rough visits estimate, links to full WHOIS, ICANN Lookup, crt.sh and Wayback.
+- **Watchlist** — scheduled background checks of domains, a change log (renewal, registrar, statuses, NS) and a red counter on the toolbar icon when an expiry date is close.
+- **Accessibility** — text size (normal / large / extra large), high contrast (on top of the light or dark theme), reduced motion, wider text spacing, a strong keyboard focus ring and underlined links. Fully usable from the keyboard: ←/→ switch tabs, Enter/Space copies a value, and proper roles and labels for screen readers.
+- **First run** — after install the toolbar icon shows a blue NEW badge. The first time the popup opens it shows the accessibility screen (pre-filled from the system contrast and motion settings), followed by a 7-step tour of the window. The tour can be replayed from ⚙ Settings.
 
-## Требования
-Node.js 20+ (проверено на 22 и 24).
+## Requirements
+Node.js 20+ (tested on 22 and 24).
 
-## Команды
+## Commands
 ```bash
-npm install            # один раз
-npm run build          # dist/chrome и dist/firefox
-npm run dev            # пересборка dist/chrome при изменениях (после правки — «Обновить» расширение)
+npm install            # once
+npm run build          # dist/chrome and dist/firefox
+npm run dev            # rebuild dist/chrome on changes (then click "Reload" on the extension)
 npm test               # Vitest
-npm run coverage       # отчёт покрытия в coverage/
-npm run typecheck      # tsc для src и для тестов
+npm run coverage       # coverage report in coverage/
+npm run typecheck      # tsc for src and for the tests
 npm run check          # typecheck + test + build
-npm run zip            # + dist/whois-lookup-<версия>-<chrome|firefox>.zip для магазинов
-npm run screenshots    # пересоздать docs/screenshots (нужен установленный Chrome или Edge; путь можно задать в CHROME_PATH)
+npm run zip            # also writes dist/whois-lookup-<version>-<chrome|firefox>.zip for the stores
+npm run screenshots    # regenerate docs/screenshots (needs Chrome or Edge installed; set CHROME_PATH to override)
 ```
 
-## Установка собранного расширения
-**Chrome/Edge/Brave:** `chrome://extensions` → «Режим разработчика» → «Загрузить распакованное» → папка `dist/chrome`.
-**Firefox:** `about:debugging#/runtime/this-firefox` → «Загрузить временное дополнение» → `dist/firefox/manifest.json`.
-(Для постоянной установки в Firefox расширение нужно подписать через addons.mozilla.org — загружайте `npm run zip`-архив.)
+## Installing the built extension
+**Chrome/Edge/Brave:** `chrome://extensions` → enable "Developer mode" → "Load unpacked" → select `dist/chrome`.
+**Firefox:** `about:debugging#/runtime/this-firefox` → "Load Temporary Add-on…" → select `dist/firefox/manifest.json`.
+(A permanent Firefox install requires signing on addons.mozilla.org — upload the archive from `npm run zip`.)
 
-Чтобы снова увидеть экран первого запуска при разработке, удалите расширение и загрузите его заново.
+To see the first-run screen again during development, remove the extension and load it again.
 
-## Настройки
-Вкладка ⚙: тема, язык, параметры доступности, «Показать тур ещё раз».
-Подписки и настройки предыдущих версий подхватываются без миграции; при обновлении экран первого запуска не показывается.
+## Settings
+The ⚙ tab holds the theme, language, accessibility options and "Show the tour again".
+Watchlist entries and settings from earlier versions are picked up without migration; updating does not show the first-run screen.
 
-Устройство проекта — в [ARCHITECTURE.md](ARCHITECTURE.md).
+Project structure is described in [ARCHITECTURE.md](ARCHITECTURE.md) (in Russian).
