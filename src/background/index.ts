@@ -1,7 +1,7 @@
 // Background (Chrome: service worker, Firefox: event page).
 // Listeners are registered synchronously at top level so the browser can wake the worker for them.
 
-import { setLang } from '@/shared/i18n';
+import { loadLang, setLang } from '@/shared/i18n';
 import {
   browserLanguages, getOnboarding, getSettings, ONBOARDING_KEY, resolveLang, setOnboarding, SETTINGS_KEY,
 } from '@/shared/settings';
@@ -21,7 +21,9 @@ async function syncAlarms(): Promise<void> {
 
 async function updateBadge(): Promise<void> {
   const [subs, settings, onboarding] = await Promise.all([getSubs(), getSettings(), getOnboarding()]);
-  setLang(resolveLang(settings.lang, browserLanguages()));
+  const lang = resolveLang(settings.lang, browserLanguages());
+  await loadLang(lang).catch(() => undefined);
+  setLang(lang);
   const b = computeBadge(subs, settings.warnDays, Date.now(), onboarding === 'pending');
   await chrome.action.setBadgeBackgroundColor({ color: b.color });
   await chrome.action.setBadgeText({ text: b.text });

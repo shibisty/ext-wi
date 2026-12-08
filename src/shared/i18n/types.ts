@@ -10,3 +10,4 @@ export interface Plural {
 
 export type Msg = string | Plural;
 export type Dict = Record<string, Msg>;
+

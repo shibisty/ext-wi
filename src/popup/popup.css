@@ -240,6 +240,8 @@ main :is(section, .row, input, select, button, [tabindex]) { scroll-margin-top: 
 .k { flex: 0 0 calc(120px * var(--scale)); color: var(--muted); }
 .v { flex: 1; min-width: 0; word-break: break-word; white-space: pre-line; }
 .v.copy { cursor: copy; border-radius: 3px; }
+/* Values carry dir="auto" (a Latin domain inside an Arabic UI); keep them on the reading side of the row. */
+:root[dir='rtl'] .v, :root[dir='rtl'] .bigip { text-align: right; }
 .v.warn { color: var(--warn); }
 .v.bad { color: var(--bad); }
 .v.ok { color: var(--ok); }
@@ -284,7 +286,7 @@ footer a:hover { text-decoration: underline; }
 /* ---------- controls ---------- */
 .segmented { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--field-border); border-radius: 7px; overflow: hidden; }
 .segmented button { background: var(--field); color: var(--muted); border: 0; border-radius: 0; padding: 0.4em 0.9em; }
-.segmented button + button { border-left: 1px solid var(--field-border); }
+.segmented button + button { border-inline-start: 1px solid var(--field-border); }
 .segmented button[aria-checked='true'] { background: var(--accent); color: var(--accent-fg); }
 .segmented button:focus-visible { outline-offset: -3px; }
 
@@ -315,7 +317,7 @@ footer a:hover { text-decoration: underline; }
   content: '';
   position: absolute;
   top: 0.18em;
-  left: 0.18em;
+  inset-inline-start: 0.18em;
   width: 1.14em;
   height: 1.14em;
   border-radius: 50%;
@@ -325,6 +327,7 @@ footer a:hover { text-decoration: underline; }
 }
 .switch input:checked + .switch-track { background: var(--accent); }
 .switch input:checked + .switch-track::after { transform: translateX(1.1em); }
+:root[dir='rtl'] .switch input:checked + .switch-track::after { transform: translateX(-1.1em); }
 .switch input:focus-visible + .switch-track { outline: 2px solid var(--focus); outline-offset: 2px; }
 :root[data-focus='strong'] .switch input:focus-visible + .switch-track { outline: 3px solid var(--focus); outline-offset: 3px; }
 .switch-text { display: flex; flex-direction: column; }

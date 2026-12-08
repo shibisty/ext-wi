@@ -227,7 +227,11 @@ describe('settings view', () => {
     const onLangChange = vi.fn();
     await views.settings.initSettings({ ...noHooks, onLangChange });
     const sel = document.querySelector('#appearance select') as HTMLSelectElement;
-    expect([...sel.options].map(o => o.textContent)).toEqual(['Browser language', 'English', 'Русский', 'Українська']);
+    const names = [...sel.options].map(o => o.textContent);
+    expect(names).toHaveLength(54);
+    expect(names[0]).toBe('Browser language');
+    expect(names).toEqual(expect.arrayContaining(['English', 'Русский', 'Українська', '日本語', 'العربية']));
+    expect(sel.querySelector<HTMLOptionElement>('option[value=ar]')!.dir).toBe('rtl');
     sel.value = 'uk';
     sel.dispatchEvent(new Event('change'));
     await until(() => onLangChange.mock.calls.length);

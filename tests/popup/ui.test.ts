@@ -58,6 +58,7 @@ describe('section', () => {
     const rows = [...s.querySelectorAll('.row')].map(r => [r.querySelector('.k')!.textContent, r.querySelector('.v')!.textContent]);
     expect(rows).toEqual([['a', 'x'], ['e', '1\n2']]);
     expect(s.querySelector('.v.warn')).not.toBeNull();
+    expect(s.querySelector<HTMLElement>('.v')!.dir).toBe('auto');
   });
 
   it('copies a value on click and shows a toast', async () => {

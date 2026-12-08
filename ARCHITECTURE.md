@@ -7,9 +7,9 @@ TypeScript (strict) · Vite (сборка) · Vitest + jsdom (тесты) · б�
 ```
 src/
   shared/                общий код popup и background, без DOM
-    i18n/                t(), плюралы через Intl.PluralRules, fmt (даты/числа по языку)
-      locales/en.ts      эталон ключей (MsgKey = keyof en)
-      locales/ru.ts uk.ts тип Locale — компилятор не даст пропустить или лишний ключ
+    i18n/                t(), плюралы через Intl.PluralRules, fmt (даты/числа по языку), ленивая загрузка
+      locales/*.json     53 языка (набор Chrome Web Store); en.json — эталон (MsgKey = keyof en)
+                         en_GB/es_419 — только отличия, поле "@extends" указывает базовый язык
     api/                 сетевые клиенты: rdap, dns (dns.google DoH), ip (ipwho.is, ipify), tranco
     net.ts               getJSON: таймаут 15 с, ошибки → AppError
     errors.ts            AppError(ключ перевода), сериализация ошибок в storage
@@ -32,10 +32,11 @@ src/
     ui/sections.ts       карточки из данных API (чистые, без fetch)
     views/               myip · search · subs · settings — по файлу на вкладку
     onboarding/          index (состояния первого запуска) · welcome (экран доступности) · tour · modal (inert + ловушка фокуса)
-public/                  копируется как есть: icons/, _locales/ (имя/описание для манифеста)
+public/                  копируется как есть: icons/
 scripts/
   build.mjs              2 сборки Vite на цель: popup (HTML-entry) и background (один IIFE-файл)
   manifest.mjs           единый манифест → Chrome (service_worker) / Firefox (scripts + gecko)
+  locales.mjs            генерирует _locales/<код>/messages.json из locales/*.json (+ en_US = en)
   zip.mjs                ZIP на чистом Node (пути с «/», как требует AMO)
   screenshots/           capture.mjs (playwright-core + установленный Chrome/Edge) и demo-shim.js (мок API и сети)
 docs/screenshots/        картинки для README
@@ -73,11 +74,21 @@ tests/                   зеркалит src/; helpers/chrome-mock.ts — in-me
 `npm run screenshots` собирает `dist/chrome`, подкладывает `demo-shim.js` (фиктивные chrome.* и fetch с демо-данными
 на документационных адресах 203.0.113.0/24, 198.51.100.0/24, 2001:db8::/32, AS64496–64511, домены example.*) и снимает 8 кадров в 2×.
 
+## Языки
+- Словари — JSON, по файлу на язык; имя файла = папка `_locales` (pt_BR), код в коде — BCP 47 (pt-BR) для Intl.
+- Попап импортирует только выбранный язык (`import.meta.glob` → отдельный чанк на язык), фон — всё в одном файле (~0.5 МБ).
+- 12 «неизменяемых» ключей (DNSSEC, NS, ASN, WHOIS…) можно не переводить — берутся из английского (`INVARIANT_KEYS`).
+- Определение языка: точное совпадение → алиасы (zh-HK→zh-TW, nb→no, iw→he, pt→pt-BR, en-AU→en-GB) → любая
+  испанская региональная версия, кроме es-ES → es-419 → базовый код.
+- RTL (ar, fa, he): `dir="rtl"` на `<html>`, логические CSS-свойства, стрелки ←/→ зеркалятся в табах, радиогруппах и туре,
+  значения строк с `dir="auto"` (латинский домен внутри арабского интерфейса не ломается).
+- Тесты на каждый язык: полнота ключей, совпадение `{плейсхолдеров}`, все формы множественного числа из Intl.PluralRules
+  (у ar их 6, у sl 4), нет непереведённых строк, нет смешения алфавитов, описание магазина ≤ 132 символов.
+
 ## Добавить язык
-1. `src/shared/i18n/locales/<код>.ts` с типом `Locale` (компилятор подскажет недостающие ключи).
-2. Добавить код в `LANGS`, `LANG_NAMES` и `DICTS` в `src/shared/i18n/index.ts`.
-3. `public/_locales/<код>/messages.json`.
-Тесты `tests/shared/i18n.test.ts` проверят полноту ключей и совпадение `{плейсхолдеров}`.
+1. `src/shared/i18n/locales/<код>.json` (можно `"@extends": "<база>"` и только отличия).
+2. Код в `LANGS` и имя в `LANG_NAMES` (`src/shared/i18n/index.ts`), при RTL — в `RTL_LANGS`.
+3. `npm test` покажет недостающие ключи и формы.
 
 ## Совместимость данных
 Ключи storage те же, что в 1.x (`sub:<домен>`, `settings`), поля только добавлены.

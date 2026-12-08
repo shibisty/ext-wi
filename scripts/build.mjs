@@ -7,6 +7,7 @@ import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'vite';
+import { writeLocales } from './locales.mjs';
 import { createManifest } from './manifest.mjs';
 import { zipDir } from './zip.mjs';
 
@@ -72,6 +73,7 @@ async function buildTarget(target, { watchMode = false } = {}) {
   if (watchMode) return; // watchers keep running; the initial build already wrote the manifest
 
   await mkdir(outDir, { recursive: true });
+  await writeLocales(outDir);
   await writeFile(join(outDir, 'manifest.json'), JSON.stringify(createManifest(target, pkg.version), null, 2) + '\n');
 
   const missing = [];

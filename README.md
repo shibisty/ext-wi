@@ -3,7 +3,7 @@
 Public information about a domain, IP address or website: RDAP/WHOIS, DNS, hosting, ASN, geolocation,
 a popularity estimate (Tranco) and a watchlist that tracks when domain registrations expire.
 
-UI in English / Русский / Українська, light / dark / system theme,
+UI in 53 languages (the full Chrome Web Store locale set, including right-to-left Arabic, Persian and Hebrew), light / dark / system theme,
 accessibility settings, and a welcome screen with a tour of the window on first install.
 
 ## Screenshots
@@ -26,6 +26,15 @@ Taken with the English UI and sample data (`npm run screenshots`).
 - **Watchlist** — scheduled background checks of domains, a change log (renewal, registrar, statuses, NS) and a red counter on the toolbar icon when an expiry date is close.
 - **Accessibility** — text size (normal / large / extra large), high contrast (on top of the light or dark theme), reduced motion, wider text spacing, a strong keyboard focus ring and underlined links. Fully usable from the keyboard: ←/→ switch tabs, Enter/Space copies a value, and proper roles and labels for screen readers.
 - **First run** — after install the toolbar icon shows a blue NEW badge. The first time the popup opens it shows the accessibility screen (pre-filled from the system contrast and motion settings), followed by a 7-step tour of the window. The tour can be replayed from ⚙ Settings.
+
+## Languages
+am, ar, bg, bn, ca, cs, da, de, el, en, en_GB, en_US, es, es_419, et, fa, fi, fil, fr, gu, he, hi, hr, hu, id, it, ja, kn, ko,
+lt, lv, ml, mr, ms, nl, no, pl, pt_BR, pt_PT, ro, ru, sk, sl, sr, sv, sw, ta, te, th, tr, uk, vi, zh_CN, zh_TW.
+
+The language follows the browser (with regional fallbacks such as es-MX → es_419, zh-HK → zh_TW, pt → pt_BR) and can be
+changed in ⚙ Settings. Store descriptions in `_locales` are generated from the same files at build time.
+Translations live in `src/shared/i18n/locales/*.json`; tests check every file for missing keys, placeholders, plural forms
+and the 132-character store description limit.
 
 ## Requirements
 Node.js 20+ (tested on 22 and 24).

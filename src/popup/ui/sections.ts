@@ -157,6 +157,7 @@ export function myIpSections(d: MyIp, env: BrowserEnv): HTMLElement[] {
     [t('myip.hostname'), d.ptr ?? t('myip.noPtr')],
   ]);
   const big = el('div', 'bigip', d.main);
+  big.dir = 'ltr';
   makeCopyable(big, () => d.main);
   top.querySelector('h2')!.after(big);
 

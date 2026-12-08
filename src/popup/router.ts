@@ -1,3 +1,5 @@
+import { arrowStep } from './ui/dom';
+
 export const TABS = ['myip', 'search', 'subs', 'settings'] as const;
 export type Tab = (typeof TABS)[number];
 
@@ -43,9 +45,10 @@ export function initTabs(): void {
     const i = buttons.findIndex(b => b === document.activeElement);
     if (i < 0) return;
     const last = buttons.length - 1;
+    const step = arrowStep(e.key);
     const j =
-      e.key === 'ArrowRight' ? (i === last ? 0 : i + 1)
-      : e.key === 'ArrowLeft' ? (i === 0 ? last : i - 1)
+      step === 1 ? (i === last ? 0 : i + 1)
+      : step === -1 ? (i === 0 ? last : i - 1)
       : e.key === 'Home' ? 0
       : e.key === 'End' ? last
       : -1;

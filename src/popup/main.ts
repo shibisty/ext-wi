@@ -1,5 +1,5 @@
 import './popup.css';
-import { getLang, setLang } from '@/shared/i18n';
+import { getLang, langDir, loadLang, setLang } from '@/shared/i18n';
 import { browserLanguages, getSettings, resolveLang } from '@/shared/settings';
 import { applyA11y, applyMirroredA11y } from './a11y';
 import { runOnboarding, runTour } from './onboarding';
@@ -43,8 +43,11 @@ async function main(): Promise<void> {
   const settings = await getSettings();
   applyTheme(settings.theme);
   applyA11y(settings.a11y);
-  setLang(resolveLang(settings.lang, browserLanguages()));
+  const lang = resolveLang(settings.lang, browserLanguages());
+  await loadLang(lang).catch(() => undefined); // missing file → English fallback
+  setLang(lang);
   document.documentElement.lang = getLang();
+  document.documentElement.dir = langDir(getLang());
   applyI18n();
 
   initTabs();

@@ -10,7 +10,7 @@ import { cached, CACHE_PREFIX, dropCache, pruneCache } from '@/shared/storage';
 describe('settings', () => {
   it('sanitizes garbage and keeps valid values', () => {
     expect(sanitizeSettings(null)).toEqual(DEFAULT_SETTINGS);
-    expect(sanitizeSettings({ warnDays: '0', theme: 'pink', lang: 'de' })).toEqual(DEFAULT_SETTINGS);
+    expect(sanitizeSettings({ warnDays: '0', theme: 'pink', lang: 'xx' })).toEqual(DEFAULT_SETTINGS);
     expect(sanitizeSettings({ warnDays: '14', theme: 'dark', lang: 'uk' })).toEqual({ warnDays: 14, theme: 'dark', lang: 'uk', a11y: DEFAULT_A11Y });
     expect(sanitizeSettings({ a11y: { fontSize: 'huge', highContrast: 'yes', reduceMotion: true } }).a11y).toEqual({ ...DEFAULT_A11Y, reduceMotion: true });
   });
@@ -57,7 +57,7 @@ describe('settings', () => {
 
   it('resolveLang', () => {
     expect(resolveLang('auto', ['uk-UA'])).toBe('uk');
-    expect(resolveLang('auto', ['ja'])).toBe('en');
+    expect(resolveLang('auto', ['xx'])).toBe('en');
     expect(resolveLang('ru', ['uk-UA'])).toBe('ru');
   });
 });

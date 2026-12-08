@@ -1,11 +1,13 @@
-import { afterEach, beforeEach, vi } from 'vitest';
-import { setLang } from '@/shared/i18n';
+import { afterEach, beforeAll, beforeEach, vi } from 'vitest';
+import { preloadAll, setLang } from '@/shared/i18n';
 import { createChromeMock, type ChromeMock } from './helpers/chrome-mock';
 
 declare global {
   // eslint-disable-next-line no-var
   var chromeMock: ChromeMock;
 }
+
+beforeAll(() => preloadAll());
 
 beforeEach(() => {
   const mock = createChromeMock();

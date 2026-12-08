@@ -3,7 +3,7 @@
 import { t, type MsgKey } from '@/shared/i18n';
 import { prefersReducedMotion } from '../a11y';
 import { showTab, type Tab } from '../router';
-import { el } from '../ui/dom';
+import { arrowStep, el } from '../ui/dom';
 import { setBackgroundInert, trapFocus } from './modal';
 
 export interface TourStep {
@@ -163,9 +163,10 @@ export function startTour({ steps = TOUR_STEPS, onEnd }: TourOptions = {}): Tour
   back.addEventListener('click', () => go(index - 1));
   skip.addEventListener('click', () => end(false));
   root.addEventListener('keydown', e => {
+    const step = arrowStep(e.key);
     if (e.key === 'Escape') end(false);
-    else if (e.key === 'ArrowRight' && !(e.target instanceof HTMLInputElement)) next.click();
-    else if (e.key === 'ArrowLeft' && index > 0) go(index - 1);
+    else if (step === 1) next.click();
+    else if (step === -1 && index > 0) go(index - 1);
     else return;
     e.preventDefault();
   });

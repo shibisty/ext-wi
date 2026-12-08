@@ -1,5 +1,0 @@
-{
-  "extName": { "message": "WHOIS Lookup" },
-  "extDescription": { "message": "Публічна інформація про домен, IP і сайт: RDAP/WHOIS, DNS, хостинг, ASN, геолокація, стеження за терміном реєстрації." },
-  "actionTitle": { "message": "WHOIS Lookup" }
-}

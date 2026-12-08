@@ -1,0 +1,6 @@
+{
+  "@extends": "en",
+  "ip.org": "Organisation",
+  "a11y.highContrastHint": "Stronger text, borders and colours",
+  "a11y.underlineLinksHint": "Recognise links without relying on colour"
+}

@@ -1,5 +1,5 @@
 import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { inflateRawSync } from 'node:zlib';
@@ -8,6 +8,15 @@ import { describe, expect, it } from 'vitest';
 import { createManifest } from '../../scripts/manifest.mjs';
 // @ts-expect-error — plain .mjs build scripts
 import { crc32, zipDir } from '../../scripts/zip.mjs';
+// @ts-expect-error — plain .mjs build scripts
+import { localeNames, messagesFor, writeLocales } from '../../scripts/locales.mjs';
+
+/** The Chrome Web Store locale list. */
+const STORE_LOCALES = [
+  'am', 'ar', 'bg', 'bn', 'ca', 'cs', 'da', 'de', 'el', 'en', 'en_GB', 'en_US', 'es', 'es_419', 'et', 'fa', 'fi', 'fil',
+  'fr', 'gu', 'he', 'hi', 'hr', 'hu', 'id', 'it', 'ja', 'kn', 'ko', 'lt', 'lv', 'ml', 'mr', 'ms', 'nl', 'no', 'pl',
+  'pt_BR', 'pt_PT', 'ro', 'ru', 'sk', 'sl', 'sr', 'sv', 'sw', 'ta', 'te', 'th', 'tr', 'uk', 'vi', 'zh_CN', 'zh_TW',
+];
 
 describe('manifest', () => {
   it('Chrome uses a service worker; Firefox uses background scripts + gecko settings', () => {
@@ -21,12 +30,23 @@ describe('manifest', () => {
     expect(f.browser_specific_settings.gecko.data_collection_permissions.required.length).toBeGreaterThan(0);
   });
 
-  it('every __MSG_x__ used by the manifest exists in every _locales file', () => {
+  it('every __MSG_x__ used by the manifest is generated for every store locale', async () => {
     const used = [...JSON.stringify(createManifest('chrome', '1')).matchAll(/__MSG_(\w+)__/g)].map(m => m[1]!);
-    for (const lang of ['en', 'ru', 'uk']) {
-      const msgs = JSON.parse(readFileSync(`public/_locales/${lang}/messages.json`, 'utf8'));
-      for (const k of used) expect(msgs[k]?.message, `${lang}:${k}`).toBeTruthy();
+    const names = await localeNames();
+    expect(names).toEqual(STORE_LOCALES);
+    for (const name of names) {
+      const msgs = await messagesFor(name);
+      for (const k of used) expect(msgs[k]?.message, `${name}:${k}`).toBeTruthy();
     }
+    expect((await messagesFor('en_US')).extDescription).toEqual((await messagesFor('en')).extDescription);
+    expect((await messagesFor('en_GB')).extDescription.message).toBeTruthy();
+  });
+
+  it('writeLocales creates one folder per locale', async () => {
+    const out = await mkdtemp(join(tmpdir(), 'loc-'));
+    const names = await writeLocales(out);
+    expect(readdirSync(join(out, '_locales')).sort()).toEqual(names);
+    expect(JSON.parse(readFileSync(join(out, '_locales', 'pt_BR', 'messages.json'), 'utf8')).extName.message).toBe('WHOIS Lookup');
   });
 });
 

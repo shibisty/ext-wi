@@ -2,7 +2,7 @@
 
 import { t, type MsgKey } from '@/shared/i18n';
 import { A11Y_FLAGS, FONT_SIZES, type A11yFlag, type A11ySettings, type FontSize } from '@/shared/settings';
-import { el } from './dom';
+import { arrowStep, el } from './dom';
 
 let uid = 0;
 const nextId = (p: string) => `${p}-${++uid}`;
@@ -47,9 +47,10 @@ export function segmented<T extends string>(
     const i = buttons.findIndex(b => b === document.activeElement);
     if (i < 0) return;
     const last = buttons.length - 1;
+    const step = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : arrowStep(e.key);
     const j =
-      e.key === 'ArrowRight' || e.key === 'ArrowDown' ? (i === last ? 0 : i + 1)
-      : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? (i === 0 ? last : i - 1)
+      step === 1 ? (i === last ? 0 : i + 1)
+      : step === -1 ? (i === 0 ? last : i - 1)
       : e.key === 'Home' ? 0
       : e.key === 'End' ? last
       : -1;

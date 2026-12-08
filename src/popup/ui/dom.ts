@@ -32,6 +32,7 @@ export function section(title: string, rows: Row[]): HTMLElement {
     const r = el('div', 'row');
     r.append(el('div', 'k', k));
     const val = el('div', ['v', 'copy', cls].filter(Boolean).join(' '), Array.isArray(v) ? v.join('\n') : String(v));
+    val.dir = 'auto'; // domains, IPs and registrar names keep their own direction inside RTL UIs
     makeCopyable(val, () => val.textContent ?? '');
     r.append(val);
     s.append(r);
@@ -58,6 +59,7 @@ export function kv(label: string, value: string | Node, cls?: string): HTMLEleme
   const r = el('div', 'row');
   r.append(el('div', 'k', label));
   const v = el('div', ['v', cls].filter(Boolean).join(' '));
+  if (typeof value === 'string') v.dir = 'auto';
   v.append(value);
   r.append(v);
   return r;
@@ -96,4 +98,14 @@ export function applyI18n(root: ParentNode = document): void {
       else node.textContent = t(value);
     }
   }
+}
+
+/** True when the UI is right-to-left (ar, fa, he): horizontal arrow keys are mirrored. */
+export const isRtl = () => document.documentElement.dir === 'rtl';
+
+/** ArrowRight/ArrowLeft as logical "next"/"previous" in the current writing direction. */
+export function arrowStep(key: string): 1 | -1 | 0 {
+  const fwd = isRtl() ? 'ArrowLeft' : 'ArrowRight';
+  const back = isRtl() ? 'ArrowRight' : 'ArrowLeft';
+  return key === fwd ? 1 : key === back ? -1 : 0;
 }

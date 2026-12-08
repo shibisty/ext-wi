@@ -26,7 +26,7 @@
 
     <div id="v-search" role="tabpanel" aria-labelledby="tab-search" hidden>
       <form id="searchForm" class="inline" role="search">
-        <input id="q" type="search" data-i18n-placeholder="search.placeholder" data-i18n-aria-label="search.placeholder" autocomplete="off" spellcheck="false">
+        <input id="q" type="search" dir="auto" data-i18n-placeholder="search.placeholder" data-i18n-aria-label="search.placeholder" autocomplete="off" spellcheck="false">
         <button type="submit" data-i18n="search.submit"></button>
       </form>
       <div id="out" aria-live="polite"></div>
@@ -37,7 +37,7 @@
       <section aria-labelledby="h-newsub">
         <h2 id="h-newsub" data-i18n="subs.newTitle"></h2>
         <form id="addForm" class="stack">
-          <input id="addDomain" placeholder="example.com" data-i18n-aria-label="pop.domain" autocomplete="off" spellcheck="false">
+          <input id="addDomain" dir="auto" placeholder="example.com" data-i18n-aria-label="pop.domain" autocomplete="off" spellcheck="false">
           <div class="addrow">
             <label for="addN" data-i18n="subs.checkEvery"></label>
             <input id="addN" type="number" min="1" value="1" class="num">

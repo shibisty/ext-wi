@@ -1,4 +1,4 @@
-import { LANG_NAMES, LANGS, t, type MsgKey } from '@/shared/i18n';
+import { LANG_NAMES, LANGS, langDir, t, type MsgKey } from '@/shared/i18n';
 import {
   getSettings, saveA11y, saveSettings, THEMES, type A11ySettings, type LangPref, type Settings, type ThemePref,
 } from '@/shared/settings';
@@ -31,10 +31,11 @@ export function langControl(current: LangPref, onChange: (lang: LangPref) => voi
   auto.value = 'auto';
   sel.append(
     auto,
-    ...LANGS.map(l => {
+    ...[...LANGS].sort((a, b) => LANG_NAMES[a].localeCompare(LANG_NAMES[b], 'en')).map(l => {
       const o = el('option', null, LANG_NAMES[l]);
       o.value = l;
       o.lang = l;
+      o.dir = langDir(l);
       return o;
     }),
   );
